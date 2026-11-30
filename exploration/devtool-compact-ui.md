@@ -11,7 +11,7 @@
 
 The interface is a compact dark vertical utility window on a single flat
 surface (`#0c1016`) separated by hairline horizontal dividers for Android AVD,
-Apps, Nginx, Ports, Secrets (`API Token` + `Rand Pwd`), Password Hash
+Apps, Nginx, Ports, Secrets (`API Key` + `Rand Pwd`), Password Hash
 (`scrypt` / `pbkdf2` / `sha256`), and Settings (no nested cards). Section headers
 pair subtle uppercase labels on the left with right-aligned Lucide inline SVG
 icon buttons on the right. There is no permanent bottom log console; transient
@@ -40,7 +40,7 @@ Start, Stop, Reload, and Edit.
 - `src/index.html`: flat compact controls (AVD create/delete, Apps, Nginx, 3x wider Port input, Secrets with configurable byte length) and floating toast container.
 - `src/styles.css`: tokenized compact dark styling and semantic icon button states.
 - `src/icons.js`: zero-dependency inline Lucide-style SVG icon definitions and DOM hydration.
-- `src/secrets.js`: CSPRNG API token (`encodeURIComponent(base64)`) and password (`base64url`) generators with configurable byte length (`1..256`, default `32`).
+- `src/secrets.js`: unbiased CSPRNG API key (`^[A-Za-z0-9_.][A-Za-z0-9_.~-]*$`) and password (`^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[_.!@^*#+=?-])[A-Za-z0-9_.!@^*#+=?-]+$`) generators with configurable character length (`4..256`, default `32`).
 - `src/main.js`: rendering, AVD inline creation with Root/No-Root & ABI selection + auto-download, command invocation, clipboard copy, and toast feedback.
 - `src-tauri/src/lib.rs`: Tauri commands (including Android SDK/JBR/CLI auto-detection, system image download, AVD create/delete, and Windows clipboard write) plus native tray lifecycle behavior.
 - `src-tauri/tauri.conf.json`: fixed compact window with native decorations.

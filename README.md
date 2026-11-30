@@ -19,7 +19,7 @@ A compact Windows developer utility built with **Tauri v2**, **Rust**, and **van
 - **Port & Process Inspector**
   - Inspect processes listening on or using a TCP/UDP port (`netstat -ano` + `tasklist`) and terminate processes by PID with confirmation.
 - **Secret Generator & Password Hasher**
-  - Generate cryptographically random **API Tokens** (`encodeURIComponent(base64)`) and **Rand Pwd** (`base64url`) directly into the native Windows clipboard with configurable byte length (`1..256`, default `32`).
+  - Generate cryptographically random **API Keys** (`^[A-Za-z0-9_.][A-Za-z0-9_.~-]*$`) and **Rand Pwd** (`^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[_.!@^*#+=?-])[A-Za-z0-9_.!@^*#+=?-]+$`) directly into the native Windows clipboard with configurable character length (`4..256`, default `32`).
   - Hash user-supplied passwords via **scrypt** (`N=16384, r=8, p=1`, default `16`-byte random hex salt, `64`-byte key length -> `scrypt:<salt_hex>:<hash_hex>`), `pbkdf2-sha256`, `pbkdf2-sha512`, or `sha256`.
 - **Windows Tray & Startup**
   - Close or minimize to the system tray; left-click restores the window, right-click opens quick actions for AVDs, Custom Apps, and Nginx.

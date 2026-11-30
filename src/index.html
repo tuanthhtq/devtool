@@ -80,14 +80,14 @@
         <div class="section-header">
           <h2 id="secrets-title">Secrets</h2>
           <label class="length-field" for="secret-length">
-            <span class="length-label">Bytes</span>
-            <input id="secret-length" class="length-input" type="number" min="1" max="256" value="32" />
+            <span class="length-label">Len</span>
+            <input id="secret-length" class="length-input" type="number" min="4" max="256" value="32" />
           </label>
         </div>
         <div class="secret-grid">
-          <button class="action-btn action-btn-accent" type="button" data-action="generate-api-token" title="Generate API token and copy to clipboard">
+          <button class="action-btn action-btn-accent" type="button" data-action="generate-api-token" title="Generate API key and copy to clipboard">
             <span data-icon="key" data-icon-size="13"></span>
-            <span>API Token</span>
+            <span>API Key</span>
           </button>
           <button class="action-btn action-btn-success" type="button" data-action="generate-password" title="Generate random password and copy to clipboard">
             <span data-icon="lock" data-icon-size="13"></span>

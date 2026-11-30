@@ -1,9 +1,9 @@
 import { createIcon, hydrateIcons } from "./icons.js";
 import {
-  DEFAULT_SECRET_BYTES,
+  DEFAULT_SECRET_LENGTH,
   generateApiToken,
   generatePassword,
-  parseSecretByteLength,
+  parseSecretLength,
 } from "./secrets.js";
 
 const invoke = window.__TAURI__?.core?.invoke;
@@ -838,9 +838,9 @@ async function ensureNginxConfig() {
   return state.nginx;
 }
 
-function readSecretByteLength() {
-  const raw = elements.secretLength?.value ?? DEFAULT_SECRET_BYTES;
-  return parseSecretByteLength(raw);
+function readSecretLength() {
+  const raw = elements.secretLength?.value ?? DEFAULT_SECRET_LENGTH;
+  return parseSecretLength(raw);
 }
 
 async function handleAction(event) {
@@ -931,13 +931,13 @@ async function handleAction(event) {
         setStatus(`Killed PID ${pid}`);
       }
     } else if (action === "generate-api-token") {
-      const bytes = readSecretByteLength();
-      await copyToClipboard(generateApiToken(bytes));
-      setStatus(`API token copied (${bytes}B)`);
+      const len = readSecretLength();
+      await copyToClipboard(generateApiToken(len));
+      setStatus(`API key copied (${len})`);
     } else if (action === "generate-password") {
-      const bytes = readSecretByteLength();
-      await copyToClipboard(generatePassword(bytes));
-      setStatus(`Rand pwd copied (${bytes}B)`);
+      const len = readSecretLength();
+      await copyToClipboard(generatePassword(len));
+      setStatus(`Rand pwd copied (${len})`);
     } else if (action === "toggle-hash-visibility") {
       toggleHashVisibility();
     }
